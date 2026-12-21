@@ -1,37 +1,182 @@
+
 {
   "intents": [
     {
       "tag": "greeting",
       "patterns": [
         "Hi",
-        "Hey",
-        "How are you",
-        "Is anyone there?",
         "Hello",
-        "Good day"
+        "Hey",
+        "Good morning",
+        "Good evening",
+        "Namaste",
+        "Hi there"
       ],
       "responses": [
-        "Hey :-)",
-        "Hello, thanks for visiting",
-        "Hi there, what can I do for you?",
-        "Hi there, how can I help?"
+        "Hello! Welcome to Student Assistant. How can I help you today?",
+        "Hi! I am your student assistant. Ask me anything about your studies.",
+        "Hey! Ready to learn something new today?"
+      ]
+    },
+    {
+      "tag": "bot_identity",
+      "patterns": [
+        "Who are you",
+        "What is your name",
+        "What can you do",
+        "Tell me about yourself",
+        "Are you a student chatbot",
+        "What is your purpose"
+      ],
+      "responses": [
+        "I am Student Assistant, a chatbot designed to help students with academic queries.",
+        "I can help you with programming, machine learning, exam preparation and study guidance.",
+        "I am your virtual study companion. Ask me about your academic topics!"
+      ]
+    },
+    {
+      "tag": "study_help",
+      "patterns": [
+        "Help me with my studies",
+        "I need study help",
+        "How can I study effectively",
+        "Give me study tips",
+        "How should I prepare for my subjects",
+        "I am struggling with my studies"
+      ],
+      "responses": [
+        "Start with small topics, understand the basics and practice questions regularly.",
+        "Create a daily study timetable and revise previously learned topics.",
+        "Try the Pomodoro technique: study for 25 minutes and take a short break."
+      ]
+    },
+    {
+      "tag": "programming_help",
+      "patterns": [
+        "Help me with programming",
+        "How can I learn Python",
+        "I want to learn C++",
+        "Explain programming basics",
+        "How do I improve coding skills",
+        "I am a beginner in coding",
+        "Where should I start coding"
+      ],
+      "responses": [
+        "Start with variables, data types, loops, conditions and functions. Practice small programs daily.",
+        "Python is a beginner-friendly language. Start with basic syntax and gradually solve coding problems.",
+        "Practice coding regularly on platforms like HackerRank and LeetCode."
+      ]
+    },
+    {
+      "tag": "machine_learning",
+      "patterns": [
+        "What is machine learning",
+        "Explain artificial intelligence",
+        "What is deep learning",
+        "Difference between AI and ML",
+        "How does machine learning work",
+        "What should I learn for machine learning"
+      ],
+      "responses": [
+        "Machine Learning is a branch of AI that allows computers to learn patterns from data.",
+        "Deep Learning is a part of Machine Learning that uses neural networks with multiple layers.",
+        "To learn Machine Learning, start with Python, mathematics, statistics and basic ML algorithms."
+      ]
+    },
+    {
+      "tag": "exam_preparation",
+      "patterns": [
+        "How to prepare for exams",
+        "Give me exam preparation tips",
+        "How can I score good marks",
+        "My exams are near",
+        "How to revise before exams",
+        "I have an exam tomorrow"
+      ],
+      "responses": [
+        "Focus on important concepts, practice previous year questions and revise your notes.",
+        "Make short notes for important topics and solve practice questions.",
+        "Avoid studying everything at the last moment. Prioritize topics and get enough sleep."
+      ]
+    },
+    {
+      "tag": "project_guidance",
+      "patterns": [
+        "Suggest me a project",
+        "I need a college project",
+        "How to start a project",
+        "Give me machine learning project ideas",
+        "How to make a final year project",
+        "Help me with my academic project"
+      ],
+      "responses": [
+        "Choose a project that solves a real-world problem and matches your technical interests.",
+        "Start by identifying the problem, researching existing solutions and defining project objectives.",
+        "Some ideas include student performance prediction, recommendation systems and AI chatbots."
+      ]
+    },
+    {
+      "tag": "time_management",
+      "patterns": [
+        "How to manage my time",
+        "I cannot manage my studies",
+        "Make a study schedule",
+        "How to avoid procrastination",
+        "I waste too much time",
+        "How to be productive"
+      ],
+      "responses": [
+        "Set daily goals and divide large tasks into smaller activities.",
+        "Prioritize important tasks and follow a realistic study timetable.",
+        "Keep distractions away during study sessions and take regular breaks."
+      ]
+    },
+    {
+      "tag": "career_guidance",
+      "patterns": [
+        "How to prepare for placements",
+        "How to get a software job",
+        "What skills should I learn",
+        "How to prepare for interviews",
+        "I want an internship",
+        "How to improve my resume"
+      ],
+      "responses": [
+        "Build your programming fundamentals, practice DSA and work on practical projects.",
+        "Prepare your resume, practice technical interviews and develop communication skills.",
+        "Create a portfolio of projects and showcase your work on GitHub."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "Thank you",
+        "Thanks",
+        "That was helpful",
+        "Thanks for helping me",
+        "I appreciate your help",
+        "Great explanation"
+      ],
+      "responses": [
+        "You're welcome! Keep learning and growing.",
+        "Happy to help. Best wishes for your studies!",
+        "Glad I could help. Keep up the good work!"
       ]
     },
     {
       "tag": "goodbye",
       "patterns": [
-        "bye",
-        "get lost",
-        "let's end our chat",
-        "that's it for now",
-        "exit yourself",
-        "shutdown"
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "I am leaving",
+        "Talk to you later",
+        "See you"
       ],
       "responses": [
-        "bye bye",
-        "have a good day",
-        "i am waiting for your command sir",
-        "see ya"
+        "Goodbye! Keep learning and have a great day.",
+        "See you soon. All the best for your studies!",
+        "Take care and keep working towards your goals!"
       ]
     }
   ]
