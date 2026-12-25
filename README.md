@@ -1,146 +1,200 @@
-# 🤖 MachineLearning-ChatBOT
+# 🤖 Student Assistant Chatbot
 
-> Intent-classification chatbot built from scratch · PyTorch feedforward neural network · NLTK preprocessing · Fully retrainable · CLI interface
+A Python-based conversational chatbot that uses Natural Language Processing (NLP) and a PyTorch feedforward neural network to classify user intents and generate predefined responses.
 
-![Python](https://img.shields.io/badge/Python-3.7%2B-blue?logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?logo=pytorch&logoColor=white)
-![NLTK](https://img.shields.io/badge/NLTK-3.x-green?logo=python&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+![Python](https://img.shields.io/badge/Python-3.7%2B-blue?logo=python)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-orange?logo=pytorch)
+![NLTK](https://img.shields.io/badge/NLP-NLTK-green)
+![Status](https://img.shields.io/badge/Status-Learning%20Project-blue)
 
----
+## 📌 Overview
 
-A trainable intent-classification chatbot built with Python and PyTorch. It processes natural language input using NLP preprocessing techniques and a feedforward neural network to identify user intent and respond accordingly.
+The Student Assistant Chatbot is an intent-classification-based conversational system.
 
----
+It processes user messages, extracts meaningful words using NLP preprocessing, and predicts the corresponding intent through a neural network.
 
-## How It Works
+Based on the predicted intent, the chatbot selects an appropriate response from a predefined response dataset.
 
-User input goes through three stages:
+## ✨ Features
 
-1. **Preprocessing** (`nltk_utils.py`) — tokenization and stemming via NLTK, then converted to a bag-of-words vector.
-2. **Classification** (`model.py`) — a 3-layer feedforward neural network (`NeuralNet`) maps the BoW vector to an intent class using ReLU activations and CrossEntropyLoss.
-3. **Response** (`chat.py`) — if the predicted intent has confidence above 0.75, a random response from that intent's response pool is returned. Otherwise the bot says it doesn't understand.
+- Natural Language Processing using NLTK.
+- Text tokenization and stemming.
+- Bag-of-Words feature extraction.
+- Intent classification using PyTorch.
+- Feedforward Neural Network architecture.
+- Confidence-based response selection.
+- Customizable intents and responses.
+- Model retraining with new training data.
+- Command-line chatbot interface.
 
----
+## 🛠️ Technologies Used
 
-## Project Structure
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| PyTorch | Neural network and model training |
+| NLTK | Text preprocessing |
+| NumPy | Numerical operations |
+| JSON | Intent dataset storage |
 
+## 📂 Project Structure
+
+```text
+Student-Assistant-Chatbot/
+│
+├── chat.py          # Chatbot interface and predictions
+├── train.py         # Model training script
+├── model.py         # Neural network architecture
+├── nltk_utils.py    # NLP preprocessing functions
+├── intents.json     # Intent patterns and responses
+├── data.pth         # Saved trained model
+├── README.md        # Project documentation
+└── requirements.txt # Project dependencies
 ```
-MachineLearning-ChatBOT/
-├── intents.json      # Training data: intent tags, patterns, and responses
-├── nltk_utils.py     # Tokenization, stemming, bag-of-words helpers
-├── model.py          # NeuralNet definition (3 linear layers + ReLU)
-├── train.py          # Training loop — reads intents.json, saves model to data.pth
-├── chat.py           # Inference loop — loads data.pth, runs conversation
-└── data.pth          # Saved model weights and vocabulary (generated after training)
+
+## 🧠 Model Architecture
+
+The chatbot uses a three-layer feedforward neural network.
+
+```text
+User Input
+    |
+    v
+Tokenization and Stemming
+    |
+    v
+Bag of Words
+    |
+    v
+Input Layer
+    |
+    v
+Hidden Layer (8 neurons)
+    |
+    v
+Hidden Layer (8 neurons)
+    |
+    v
+Output Layer
+    |
+    v
+Predicted Intent
+    |
+    v
+Chatbot Response
 ```
 
----
+### Training Configuration
 
-## Model Architecture
+| Parameter | Value |
+|---|---|
+| Epochs | 1000 |
+| Batch Size | 8 |
+| Learning Rate | 0.001 |
+| Hidden Size | 8 |
+| Optimizer | Adam |
+| Loss Function | Cross Entropy Loss |
 
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
 ```
-Input (BoW vector)  →  Linear(input_size, 8)  →  ReLU
-                    →  Linear(8, 8)            →  ReLU
-                    →  Linear(8, num_classes)  →  (CrossEntropyLoss at training)
+
+### 2. Navigate to the project
+
+```bash
+cd Student-Assistant-Chatbot
 ```
 
-**Hyperparameters (defaults):**
-
-| Parameter      | Value  |
-|----------------|--------|
-| Epochs         | 1000   |
-| Batch size     | 8      |
-| Learning rate  | 0.001  |
-| Hidden size    | 8      |
-| Optimizer      | Adam   |
-
----
-
-## Requirements
-
-- Python 3.7+
-- PyTorch
-- NLTK
-- NumPy
-
-Install dependencies:
+### 3. Install dependencies
 
 ```bash
 pip install torch nltk numpy
 ```
 
-Download NLTK data (first time only):
+### 4. Download NLTK data
 
 ```python
 import nltk
 nltk.download('punkt')
 ```
 
----
+## 🚀 How to Run
 
-## Usage
-
-### 1. Customize Intents
-
-Edit `intents.json` to define your own intent tags, training patterns, and responses:
-
-```json
-{
-  "intents": [
-    {
-      "tag": "greeting",
-      "patterns": ["Hi", "Hello", "Hey there"],
-      "responses": ["Hello!", "Hi there!", "Hey! How can I help?"]
-    }
-  ]
-}
-```
-
-### 2. Train the Model
+### Step 1: Train the model
 
 ```bash
 python train.py
 ```
 
-This generates `data.pth` containing the trained model weights and vocabulary. Training progress is printed every 100 epochs.
+The training script processes the intent dataset and saves the trained model in `data.pth`.
 
-### 3. Run the Chatbot
+### Step 2: Start the chatbot
 
 ```bash
 python chat.py
 ```
 
-Type your message and press Enter. Type `quit` to exit.
+### Example Conversation
 
-```
+```text
 Let's chat! (type 'quit' to exit)
-You: hello
+
+You: Hello
 Sam: Hi there! How can I help?
+
 You: quit
 ```
 
----
+## 📊 Customizing the Chatbot
 
-## Customization
+You can add new intents by modifying `intents.json`.
 
-**To add new topics:** Add new intent objects to `intents.json`, then re-run `train.py`. No code changes needed.
+Example:
 
-**To adjust confidence threshold:** In `chat.py`, change `0.75` in `if prob.item() > 0.75` — lower values make the bot more permissive, higher values make it more conservative.
+```json
+{
+  "tag": "greeting",
+  "patterns": [
+    "Hello",
+    "Hi",
+    "Hey"
+  ],
+  "responses": [
+    "Hello! How can I help you?",
+    "Hi there!"
+  ]
+}
+```
 
-**To change the bot's name:** In `chat.py`, update `bot_name = "Sam"`.
+After adding new intents, retrain the model:
 
----
+```bash
+python train.py
+```
 
-## Limitations
+## ⚠️ Current Limitations
 
-- **Not generative.** Responses are selected from a predefined pool — the model classifies intent only.
-- **No conversation context.** Each input is processed independently; the bot has no memory of prior turns.
-- **Vocabulary-bound.** Words not seen during training are unknown to the model. Adding new topics requires retraining.
-- **Small hidden size.** The default hidden size of 8 is sufficient for toy datasets. Scale up for larger intent sets.
+- Uses predefined responses rather than generative AI.
+- Does not maintain conversational context.
+- Predictions depend on the training vocabulary.
+- Requires retraining when new intents are added.
+- Performance depends on the quality and quantity of training data.
 
----
+## 🔮 Future Improvements
 
-## License
+- Integrate Retrieval-Augmented Generation (RAG).
+- Add contextual conversation memory.
+- Explore transformer-based language models.
+- Develop a web-based chatbot interface.
+- Improve intent classification accuracy.
+- Add a larger and more diverse training dataset.
 
-MIT
+## 👨‍💻 Contributions
+
+This repository is being maintained and improved through individual development and experimentation.
+
+Future improvements and additional features will be documented through Git commits.
